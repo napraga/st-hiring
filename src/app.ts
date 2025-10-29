@@ -7,10 +7,15 @@ import { createGetEventsController } from './controllers/get-events';
 import settingsRoutes from './controllers/settings.controller';
 import connectDB from './config/mongo';
 import dotenv from 'dotenv';
+import cors from "cors";
 
 dotenv.config();
 
 const app = express();
+
+app.use(cors({
+    origin: "http://localhost:5173" // frontend with port
+  }));
 
 // initialize Knex
 const Knex = knex(dbConfig.development);
